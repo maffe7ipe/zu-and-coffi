@@ -184,6 +184,68 @@
     return svg('-30 -50 370 230', s);
   }
 
+  /* ---------- Cosas favoritas (silueta de un color, con huecos) ---------- */
+  function siluetaConHuecos(color, viewBox, ancho, alto, forma, huecos, extra) {
+    var m = nuevoId('mask');
+    var s = '<defs><mask id="' + m + '" maskUnits="userSpaceOnUse" x="-20" y="-20" width="' + (ancho + 40) + '" height="' + (alto + 40) + '">' +
+      '<rect x="-20" y="-20" width="' + (ancho + 40) + '" height="' + (alto + 40) + '" fill="#fff"/>' + huecos + '</mask></defs>';
+    s += '<g mask="url(#' + m + ')" fill="' + color + '">' + forma + '</g>';
+    return svg(viewBox, s + (extra || ''));
+  }
+
+  // Lata de comida húmeda sabor salmón, con su olorcito
+  function lata(color) {
+    var forma = '<rect x="30" y="74" width="140" height="96" rx="6"/><ellipse cx="100" cy="74" rx="70" ry="18"/><ellipse cx="100" cy="170" rx="70" ry="18"/>';
+    var huecos = '<g stroke="#000" stroke-width="5" fill="none" stroke-linecap="round">' +
+      '<ellipse cx="100" cy="74" rx="56" ry="11"/><circle cx="100" cy="70" r="8"/>' +
+      '<path d="M30 98 Q100 120 170 98"/><path d="M30 150 Q100 172 170 150"/></g>' +
+      '<g fill="#000"><path d="M66 130 C 76 112, 112 110, 126 126 L142 114 L138 132 L142 148 L126 136 C 112 150, 76 148, 66 130 Z"/></g>' +
+      '<circle cx="82" cy="127" r="3.5" fill="#fff"/>';
+    var olor = '<g stroke="' + color + '" stroke-width="5" fill="none" stroke-linecap="round">' +
+      '<path d="M74 44 C 64 34, 82 26, 72 12"/><path d="M100 40 C 90 28, 110 20, 100 4"/><path d="M126 44 C 116 34, 134 26, 124 12"/></g>';
+    return siluetaConHuecos(color, '0 -4 200 196', 200, 200, forma, huecos, olor);
+  }
+
+  // Salmón
+  function salmon(color) {
+    var forma = '<path d="M14 66 C 44 18, 150 14, 192 58 L232 28 L222 66 L232 104 L192 74 C 150 116, 44 112, 14 66 Z"/>' +
+      '<path d="M96 30 L114 6 L142 26 Z"/><path d="M110 100 L122 122 L142 104 Z"/>';
+    var huecos = '<circle cx="46" cy="58" r="6" fill="#000"/>' +
+      '<g stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round">' +
+      '<path d="M72 38 Q 86 66 72 94"/>' +
+      '<path d="M104 52 q 9 9 0 18"/><path d="M124 48 q 9 9 0 18"/><path d="M144 54 q 9 9 0 18"/><path d="M114 72 q 9 9 0 18"/><path d="M134 70 q 9 9 0 18"/></g>';
+    return siluetaConHuecos(color, '0 0 240 128', 240, 128, forma, huecos);
+  }
+
+  // Cordón con nudo y plumita, para perseguir
+  function cordon(color) {
+    var s = '<path d="M14 124 C 64 40, 112 164, 162 92 C 192 50, 236 44, 236 84 C 236 124, 184 124, 194 82 C 204 40, 262 28, 312 58" stroke="' + color + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="14" cy="124" r="9" fill="' + color + '"/>' +
+      '<g transform="rotate(30 312 58)" fill="' + color + '"><ellipse cx="336" cy="58" rx="24" ry="9"/>' +
+      '<path d="M318 58 L306 50 M318 58 L306 66" stroke="' + color + '" stroke-width="4" stroke-linecap="round"/></g>';
+    return svg('-10 0 380 160', s);
+  }
+
+  // Resorte de juguete
+  function resorte(color) {
+    var a = 7, b = 26, vueltas = 6, d = '';
+    for (var i = 0; i <= vueltas * 48; i++) {
+      var t = i / 48 * 2 * Math.PI;
+      var x = 34 + a * t - b * Math.sin(t), y = 40 + b * Math.cos(t) * 0.9;
+      d += (i ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    var ancho = 34 + a * vueltas * 2 * Math.PI + 34;
+    return svg('0 0 ' + ancho.toFixed(0) + ' 80', '<path d="' + d + '" stroke="' + color + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+  }
+
+  // Pelota con costuras
+  function pelota(color) {
+    var forma = '<circle cx="100" cy="100" r="80"/>';
+    var huecos = '<g stroke="#000" stroke-width="7" fill="none" stroke-linecap="round">' +
+      '<path d="M44 42 C 92 72, 92 128, 44 158"/><path d="M156 42 C 108 72, 108 128, 156 158"/></g>';
+    return siluetaConHuecos(color, '0 0 200 200', 200, 200, forma, huecos);
+  }
+
   /* ---------- Banderas ---------- */
   var BANDERAS = {
     brasil: '<rect width="60" height="42" fill="#229E45"/><path d="M30 5 L55 21 L30 37 L5 21 Z" fill="#F8D12F"/><circle cx="30" cy="21" r="9" fill="#2B49A3"/><path d="M21.5 19.5 Q30 16.5 38.6 22.5" stroke="#fff" stroke-width="1.5" fill="none"/>',
@@ -315,7 +377,7 @@
   }
 
   /* ---------- Exponer y rellenar ---------- */
-  window.Ilus = { gato: gato, dormido: dormido, monstera: monstera, fronda: fronda, bandera: bandera, icono: icono, escenaCalle: escenaCalle, escenaCaja: escenaCaja };
+  window.Ilus = { gato: gato, dormido: dormido, monstera: monstera, fronda: fronda, lata: lata, salmon: salmon, cordon: cordon, resorte: resorte, pelota: pelota, bandera: bandera, icono: icono, escenaCalle: escenaCalle, escenaCaja: escenaCaja };
 
   function rellenar(raiz) {
     (raiz || document).querySelectorAll('[data-ilus]').forEach(function (el) {
@@ -327,6 +389,11 @@
         case 'dormido': html = dormido(d.gato, { decorativo: dec, colorZ: d.colorZ }); break;
         case 'monstera': html = monstera(d.color || '#848D72', d.vena); break;
         case 'fronda': html = fronda(d.color || '#848D72'); break;
+        case 'lata': html = lata(d.color || '#848D72'); break;
+        case 'salmon': html = salmon(d.color || '#848D72'); break;
+        case 'cordon': html = cordon(d.color || '#848D72'); break;
+        case 'resorte': html = resorte(d.color || '#848D72'); break;
+        case 'pelota': html = pelota(d.color || '#848D72'); break;
         case 'bandera': html = bandera(d.pais, dec); break;
         case 'icono': html = icono(d.icono); break;
         case 'escena-calle': html = escenaCalle(); break;
