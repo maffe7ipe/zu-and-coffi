@@ -4,23 +4,23 @@
    ========================================================= */
 
 :root {
-  --selva: #1F4D3A;
-  --hoja: #3F7D58;
-  --claro: #A8C9A0;
-  --niebla: #E8F0E3;
-  --madera: #D9B98C;
-  --crema: #F5EBDD;
-  --cafe: #6B4A2F;
-  --negro: #1A1A1A;
-  --ambar: #E0A526;
-  --texto: #24302A;
-  --suave: #4E5D54;
+  --selva: #2F4436;
+  --hoja: #848D72;
+  --claro: #B4BA9F;
+  --niebla: #FAF3DE;
+  --madera: #F2D094;
+  --crema: #F2E3B6;
+  --cafe: #7A5C34;
+  --negro: #0B0D10;
+  --ambar: #E9B85C;
+  --texto: #1A231D;
+  --suave: #4F5B48;
 
   --fuente-titulo: "Segoe Print", "Ink Free", "Bradley Hand", "Chalkboard SE", "Comic Neue", cursive;
   --fuente-texto: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
 
   --radio: 18px;
-  --sombra: 0 10px 30px rgba(31, 77, 58, .18);
+  --sombra: 0 10px 30px rgba(47, 68, 54, .18);
 }
 
 * { box-sizing: border-box; }
@@ -70,22 +70,22 @@ a { color: var(--hoja); }
   font-family: var(--fuente-titulo);
   font-size: .95rem;
   color: var(--hoja);
-  background: rgba(168, 201, 160, .35);
+  background: rgba(180, 186, 159, .35);
   padding: .2em .9em;
   border-radius: 999px;
   margin-bottom: 1rem;
 }
-.seccion--selva .etiqueta, .hero .etiqueta { color: var(--claro); background: rgba(168, 201, 160, .15); }
+.seccion--selva .etiqueta, .hero .etiqueta { color: var(--claro); background: rgba(180, 186, 159, .15); }
 
 .intro { max-width: 680px; font-size: 1.2rem; color: var(--suave); }
-.seccion--selva .intro { color: #D5E3D0; }
+.seccion--selva .intro { color: #EDE6CC; }
 .centrado { text-align: center; margin-inline: auto; }
 .encabezado { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 
 /* ---------- Navegación ---------- */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(31, 77, 58, .96);
+  background: rgba(47, 68, 54, .96);
   backdrop-filter: blur(6px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
 }
@@ -119,7 +119,7 @@ a { color: var(--hoja); }
 .boton--zu { background: var(--negro); }
 .boton--zu:hover { background: #000; }
 .boton--coffi { background: var(--cafe); }
-.boton--coffi:hover { background: #523822; }
+.boton--coffi:hover { background: #5C4426; }
 .boton--claro { background: var(--madera); color: var(--selva); }
 .boton--claro:hover { background: var(--crema); }
 .boton--borde { background: transparent; color: var(--crema); border-color: var(--claro); }
@@ -144,7 +144,7 @@ a { color: var(--hoja); }
 .hero h1 { color: var(--crema); font-size: clamp(3.2rem, 9vw, 6rem); margin-bottom: .05em; }
 .hero h1 .amp { color: var(--madera); }
 .hero__sub { font-family: var(--fuente-titulo); font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--claro); margin-bottom: 1.2rem; }
-.hero__lead { font-size: 1.2rem; max-width: 540px; color: #E3EDDF; }
+.hero__lead { font-size: 1.2rem; max-width: 540px; color: #EDE6CC; }
 .hero__gatos { display: flex; align-items: flex-end; gap: 0; margin-top: 2rem; height: 170px; }
 .hero__gatos > div { height: 100%; }
 .hero__gatos svg { height: 100%; width: auto; }
@@ -179,7 +179,7 @@ a { color: var(--hoja); }
   position: absolute; top: -13px; left: 50%;
   width: 96px; height: 26px;
   transform: translateX(-50%) rotate(-3deg);
-  background: rgba(168, 201, 160, .8);
+  background: rgba(180, 186, 159, .8);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .1);
 }
 .polaroid img {
@@ -414,12 +414,12 @@ a { color: var(--hoja); }
 
 /* Despedida (sobre el hermano) */
 .despedida { display: grid; grid-template-columns: 220px 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; max-width: 900px; margin: 0 auto; }
-.despedida__ilus { background: rgba(168, 201, 160, .14); border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.despedida__ilus { background: rgba(180, 186, 159, .14); border-radius: 50%; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
 .despedida__ilus > div { width: 72%; margin-top: 18%; }
-.despedida blockquote { margin: 0 0 1.5rem; font-size: 1.15rem; color: #E3EDDF; }
+.despedida blockquote { margin: 0 0 1.5rem; font-size: 1.15rem; color: #EDE6CC; }
 
 /* ---------- Pie ---------- */
-.pie { background: #173B2C; color: var(--claro); text-align: center; padding: 2.5rem 0; font-family: var(--fuente-titulo); }
+.pie { background: #0B0D10; color: var(--claro); text-align: center; padding: 2.5rem 0; font-family: var(--fuente-titulo); }
 .pie p { margin: .2rem 0; }
 .pie .huellas { display: flex; justify-content: center; gap: .6rem; margin-bottom: .8rem; }
 .pie .huellas div { width: 22px; color: var(--madera); opacity: .8; }
@@ -428,7 +428,7 @@ a { color: var(--hoja); }
 
 /* ---------- Visor de fotos ---------- */
 .visor { border: 0; padding: 0; background: transparent; max-width: min(94vw, 960px); max-height: 94vh; overflow: visible; }
-.visor::backdrop { background: rgba(15, 36, 27, .88); }
+.visor::backdrop { background: rgba(11, 13, 16, .88); }
 .visor img { max-height: 82vh; max-width: 100%; width: auto; margin: 0 auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
 .visor p { color: var(--crema); text-align: center; font-family: var(--fuente-titulo); margin: 1rem 0 0; }
 .visor__cerrar {
