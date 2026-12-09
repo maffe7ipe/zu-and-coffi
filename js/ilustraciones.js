@@ -237,22 +237,57 @@
     return svg('0 0 ' + ancho.toFixed(0) + ' 80', '<path d="' + d + '" stroke="' + color + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
   }
 
-  // Pelota de rejilla con cascabel por dentro
+  // Pelota con franjas
   function pelota(color) {
-    var m = nuevoId('clip');
-    var s = '<defs><clipPath id="' + m + '"><circle cx="100" cy="100" r="78"/></clipPath></defs>';
-    // cascabel adentro (se ve entre la rejilla)
-    s += '<g opacity=".7"><circle cx="112" cy="112" r="30" fill="' + color + '"/>' +
-      '<path d="M96 116 Q112 124 128 116" stroke="#000" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '<circle cx="102" cy="100" r="6" fill="#fff" fill-opacity=".35"/></g>';
-    // rejilla de plástico, ladeada: barras curvas y una franja gruesa
-    s += '<g clip-path="url(#' + m + ')" fill="none" stroke="' + color + '" transform="rotate(-22 100 100)">' +
-      '<g stroke-width="9"><path d="M58 14 C 34 60, 34 140, 58 186"/><path d="M142 14 C 166 60, 166 140, 142 186"/>' +
-      '<path d="M100 14 C 92 60, 92 140, 100 186"/>' +
-      '<path d="M14 62 C 60 50, 140 50, 186 62"/><path d="M14 146 C 60 158, 140 158, 186 146"/></g>' +
-      '<path d="M14 104 C 60 96, 140 96, 186 104" stroke-width="18"/></g>';
-    s += '<circle cx="100" cy="100" r="78" stroke="' + color + '" stroke-width="9" fill="none"/>';
-    return svg('10 10 180 180', s);
+    var forma = '<circle cx="100" cy="100" r="78"/>';
+    var huecos = '<g stroke="#000" fill="none" stroke-linecap="round">' +
+      '<path d="M24 86 Q100 112 176 86" stroke-width="9"/><path d="M28 122 Q100 148 172 122" stroke-width="9"/>' +
+      '<path d="M52 56 Q66 42 84 38" stroke-width="7"/></g>';
+    return siluetaConHuecos(color, '16 16 168 168', 200, 200, forma, huecos);
+  }
+
+  // Varita con plumas
+  function varita(color) {
+    var forma = '<path d="M20 226 L176 22" stroke="' + color + '" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+      '<path d="M176 22 C 222 26, 214 70, 196 90 C 180 108, 196 124, 170 140" stroke="' + color + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="168" cy="142" r="8"/>' +
+      '<path d="M164 146 C 130 132, 96 142, 84 156 C 112 166, 142 160, 164 146 Z"/>' +
+      '<path d="M164 148 C 136 158, 112 182, 110 202 C 136 196, 156 174, 164 148 Z"/>' +
+      '<path d="M168 150 C 158 176, 160 206, 172 222 C 186 200, 184 174, 168 150 Z"/>';
+    var huecos = '<g stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round">' +
+      '<path d="M158 148 L94 155"/><path d="M160 152 L118 196"/><path d="M168 156 L172 212"/>' +
+      '<path d="M120 145 L128 152 M108 149 L114 155 M140 166 L138 175 M128 178 L126 187 M163 176 L172 180 M164 192 L173 194"/></g>';
+    return siluetaConHuecos(color, '0 0 240 240', 240, 240, forma, huecos);
+  }
+
+  // Ovillo de lana con su hilo suelto
+  function ovillo(color) {
+    var forma = '<circle cx="92" cy="92" r="72"/>' +
+      '<path d="M146 140 C 170 170, 200 150, 220 168 S 250 196, 270 180" stroke="' + color + '" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    var huecos = '<g stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round">' +
+      '<path d="M36 52 C 70 70, 80 120, 62 160"/><path d="M60 28 C 96 54, 110 110, 98 164"/><path d="M98 22 C 128 52, 140 98, 136 140"/>' +
+      '<path d="M24 104 C 60 92, 120 104, 160 132"/><path d="M30 130 C 70 120, 116 130, 146 152"/>' +
+      '<path d="M122 36 C 104 60, 70 76, 24 80"/></g>';
+    return siluetaConHuecos(color, '10 10 270 196', 290, 220, forma, huecos);
+  }
+
+  // Ratoncito de juguete
+  function raton(color) {
+    var forma = '<path d="M60 120 C 60 70, 110 46, 160 56 C 196 64, 222 92, 230 118 C 232 126, 226 130, 218 130 L72 132 C 64 132, 60 128, 60 120 Z"/>' +
+      '<circle cx="188" cy="58" r="20"/>' +
+      '<path d="M62 124 C 30 126, 30 96, 8 100" stroke="' + color + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    var huecos = '<circle cx="188" cy="58" r="10" fill="#000"/><circle cx="206" cy="96" r="5" fill="#000"/>' +
+      '<g fill="#000"><ellipse cx="110" cy="92" rx="14" ry="10"/><ellipse cx="146" cy="108" rx="11" ry="8"/><ellipse cx="98" cy="118" rx="9" ry="6"/></g>' +
+      '<path d="M218 112 L238 106 M218 118 L238 120" stroke="#000" stroke-width="3" stroke-linecap="round"/>';
+    return siluetaConHuecos(color, '0 30 244 110', 244, 140, forma, huecos);
+  }
+
+  // Huellita
+  function huella(color) {
+    var s = '<g fill="' + color + '"><path d="M100 170 C 60 172, 46 140, 64 118 C 76 102, 88 96, 100 96 C 112 96, 124 102, 136 118 C 154 140, 140 172, 100 170 Z"/>' +
+      '<ellipse cx="46" cy="86" rx="18" ry="24" transform="rotate(-20 46 86)"/><ellipse cx="80" cy="50" rx="19" ry="26" transform="rotate(-8 80 50)"/>' +
+      '<ellipse cx="120" cy="50" rx="19" ry="26" transform="rotate(8 120 50)"/><ellipse cx="154" cy="86" rx="18" ry="24" transform="rotate(20 154 86)"/></g>';
+    return svg('20 18 160 158', s);
   }
 
   /* ---------- Banderas ---------- */
@@ -386,7 +421,7 @@
   }
 
   /* ---------- Exponer y rellenar ---------- */
-  window.Ilus = { gato: gato, dormido: dormido, monstera: monstera, fronda: fronda, lata: lata, salmon: salmon, cordon: cordon, resorte: resorte, pelota: pelota, bandera: bandera, icono: icono, escenaCalle: escenaCalle, escenaCaja: escenaCaja };
+  window.Ilus = { gato: gato, dormido: dormido, monstera: monstera, fronda: fronda, lata: lata, salmon: salmon, cordon: cordon, resorte: resorte, pelota: pelota, varita: varita, ovillo: ovillo, raton: raton, huella: huella, bandera: bandera, icono: icono, escenaCalle: escenaCalle, escenaCaja: escenaCaja };
 
   function rellenar(raiz) {
     (raiz || document).querySelectorAll('[data-ilus]').forEach(function (el) {
@@ -403,6 +438,10 @@
         case 'cordon': html = cordon(d.color || '#848D72'); break;
         case 'resorte': html = resorte(d.color || '#848D72'); break;
         case 'pelota': html = pelota(d.color || '#848D72'); break;
+        case 'varita': html = varita(d.color || '#848D72'); break;
+        case 'ovillo': html = ovillo(d.color || '#848D72'); break;
+        case 'raton': html = raton(d.color || '#848D72'); break;
+        case 'huella': html = huella(d.color || '#848D72'); break;
         case 'bandera': html = bandera(d.pais, dec); break;
         case 'icono': html = icono(d.icono); break;
         case 'escena-calle': html = escenaCalle(); break;
