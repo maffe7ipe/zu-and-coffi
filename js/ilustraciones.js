@@ -193,17 +193,16 @@
     return svg(viewBox, s + (extra || ''));
   }
 
-  // Lata de comida húmeda sabor salmón, con su olorcito
+  // Lata de comida húmeda sabor salmón (bajita y ancha, como una de atún)
   function lata(color) {
-    var forma = '<rect x="30" y="74" width="140" height="96" rx="6"/><ellipse cx="100" cy="74" rx="70" ry="18"/><ellipse cx="100" cy="170" rx="70" ry="18"/>';
-    var huecos = '<g stroke="#000" stroke-width="5" fill="none" stroke-linecap="round">' +
-      '<ellipse cx="100" cy="74" rx="56" ry="11"/><circle cx="100" cy="70" r="8"/>' +
-      '<path d="M30 98 Q100 120 170 98"/><path d="M30 150 Q100 172 170 150"/></g>' +
-      '<g fill="#000"><path d="M66 130 C 76 112, 112 110, 126 126 L142 114 L138 132 L142 148 L126 136 C 112 150, 76 148, 66 130 Z"/></g>' +
-      '<circle cx="82" cy="127" r="3.5" fill="#fff"/>';
-    var olor = '<g stroke="' + color + '" stroke-width="5" fill="none" stroke-linecap="round">' +
-      '<path d="M74 44 C 64 34, 82 26, 72 12"/><path d="M100 40 C 90 28, 110 20, 100 4"/><path d="M126 44 C 116 34, 134 26, 124 12"/></g>';
-    return siluetaConHuecos(color, '0 -4 200 196', 200, 200, forma, huecos, olor);
+    var forma = '<rect x="16" y="40" width="168" height="52"/><ellipse cx="100" cy="40" rx="84" ry="22"/><ellipse cx="100" cy="92" rx="84" ry="22"/>';
+    var huecos = '<g stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round">' +
+      '<ellipse cx="100" cy="40" rx="70" ry="15"/>' +
+      '<ellipse cx="126" cy="36" rx="13" ry="6"/><path d="M113 37 L98 41"/>' +
+      '<path d="M16 54 Q100 84 184 54"/><path d="M16 84 Q100 114 184 84"/></g>' +
+      '<path d="M74 88 C 82 76, 106 74, 116 86 L128 78 L125 89 L128 100 L116 92 C 106 102, 82 100, 74 88 Z" fill="#000"/>' +
+      '<circle cx="86" cy="86" r="2.6" fill="#fff"/>';
+    return siluetaConHuecos(color, '0 14 200 104', 200, 120, forma, huecos);
   }
 
   // Salmón
@@ -238,12 +237,22 @@
     return svg('0 0 ' + ancho.toFixed(0) + ' 80', '<path d="' + d + '" stroke="' + color + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
   }
 
-  // Pelota con costuras
+  // Pelota de rejilla con cascabel por dentro
   function pelota(color) {
-    var forma = '<circle cx="100" cy="100" r="80"/>';
-    var huecos = '<g stroke="#000" stroke-width="7" fill="none" stroke-linecap="round">' +
-      '<path d="M44 42 C 92 72, 92 128, 44 158"/><path d="M156 42 C 108 72, 108 128, 156 158"/></g>';
-    return siluetaConHuecos(color, '0 0 200 200', 200, 200, forma, huecos);
+    var m = nuevoId('clip');
+    var s = '<defs><clipPath id="' + m + '"><circle cx="100" cy="100" r="78"/></clipPath></defs>';
+    // cascabel adentro (se ve entre la rejilla)
+    s += '<g opacity=".7"><circle cx="112" cy="112" r="30" fill="' + color + '"/>' +
+      '<path d="M96 116 Q112 124 128 116" stroke="#000" stroke-opacity=".4" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="102" cy="100" r="6" fill="#fff" fill-opacity=".35"/></g>';
+    // rejilla de plástico, ladeada: barras curvas y una franja gruesa
+    s += '<g clip-path="url(#' + m + ')" fill="none" stroke="' + color + '" transform="rotate(-22 100 100)">' +
+      '<g stroke-width="9"><path d="M58 14 C 34 60, 34 140, 58 186"/><path d="M142 14 C 166 60, 166 140, 142 186"/>' +
+      '<path d="M100 14 C 92 60, 92 140, 100 186"/>' +
+      '<path d="M14 62 C 60 50, 140 50, 186 62"/><path d="M14 146 C 60 158, 140 158, 186 146"/></g>' +
+      '<path d="M14 104 C 60 96, 140 96, 186 104" stroke-width="18"/></g>';
+    s += '<circle cx="100" cy="100" r="78" stroke="' + color + '" stroke-width="9" fill="none"/>';
+    return svg('10 10 180 180', s);
   }
 
   /* ---------- Banderas ---------- */
