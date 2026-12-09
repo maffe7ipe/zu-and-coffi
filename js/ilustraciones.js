@@ -78,8 +78,11 @@
     s += '<path d="M82 150 V206 M118 150 V206" stroke="' + c.sombra + '" stroke-width="15" stroke-linecap="round"/>';
     s += '<ellipse cx="82" cy="209" rx="12" ry="7" fill="' + c.pata + '"/><ellipse cx="118" cy="209" rx="12" ry="7" fill="' + c.pata + '"/>';
     // orejas
-    s += '<path d="M60 68 L64 22 L95 47 Z M140 68 L136 22 L105 47 Z" fill="' + c.pelo + '"/>';
-    s += '<path d="M68 56 L70 33 L87 48 Z M132 56 L130 33 L113 48 Z" fill="' + c.orejaIn + '"/>';
+    // Coffi: punta de la oreja derecha cortada (marca de esterilización); de frente queda a la izquierda
+    var orejaDer = quien === 'coffi' ? 'M60 68 L63.1 32 L76.4 32 L95 47 Z' : 'M60 68 L64 22 L95 47 Z';
+    var orejaDerIn = quien === 'coffi' ? 'M68 56 L69.7 37 L74.5 37 L87 48 Z' : 'M68 56 L70 33 L87 48 Z';
+    s += '<path d="' + orejaDer + ' M140 68 L136 22 L105 47 Z" fill="' + c.pelo + '"/>';
+    s += '<path d="' + orejaDerIn + ' M132 56 L130 33 L113 48 Z" fill="' + c.orejaIn + '"/>';
     if (quien === 'zu') {
       // mechones de pelo largo
       s += '<path d="M60 78 L46 86 L61 91 Z M140 78 L154 86 L139 91 Z M64 22 L60 12 L69 24 Z M136 22 L140 12 L131 24 Z" fill="' + c.pelo + '"/>';
@@ -122,8 +125,9 @@
         '<path d="M125 58 Q 118 82 125 108"/><path d="M155 55 Q 148 82 156 110"/><path d="M185 60 Q 178 84 186 106"/><path d="M212 76 Q 206 92 212 104"/></g>';
     }
     // orejas y cabeza
-    s += '<path d="M44 84 L38 46 L66 64 Z M84 62 L104 36 L108 76 Z" fill="' + c.pelo + '"/>';
-    s += '<path d="M47 74 L44 54 L60 66 Z M90 62 L102 46 L104 70 Z" fill="' + c.orejaIn + '"/>';
+    var corte = quien === 'coffi';
+    s += '<path d="' + (corte ? 'M44 84 L39.3 54 L50.4 54 L66 64 Z' : 'M44 84 L38 46 L66 64 Z') + ' M84 62 L104 36 L108 76 Z" fill="' + c.pelo + '"/>';
+    s += '<path d="' + (corte ? 'M47 74 L44.6 58 L49.3 58 L60 66 Z' : 'M47 74 L44 54 L60 66 Z') + ' M90 62 L102 46 L104 70 Z" fill="' + c.orejaIn + '"/>';
     s += '<circle cx="72" cy="98" r="38" fill="' + c.pelo + '"/>';
     if (c.raya) s += '<path d="M72 62 V74 M62 64 L64 74 M82 64 L80 74" stroke="' + c.raya + '" stroke-width="4" stroke-linecap="round"/>';
     if (c.hocico) s += '<ellipse cx="70" cy="113" rx="15" ry="10" fill="' + c.hocico + '"/>';
