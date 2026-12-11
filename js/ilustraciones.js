@@ -140,7 +140,7 @@
     s += '<ellipse cx="104" cy="140" rx="18" ry="9" fill="' + c.pata + '"/>';
     // zzz
     if (opts.zzz !== false) {
-      s += '<g class="zzz" font-family="Segoe Print, Ink Free, cursive" font-weight="700" fill="' + (opts.colorZ || '#B4BA9F') + '">' +
+      s += '<g class="zzz" font-family="Lilita One, Segoe Print, Ink Free, cursive" font-weight="700" fill="' + (opts.colorZ || '#B4BA9F') + '">' +
         '<text x="114" y="44" font-size="20">z</text><text x="128" y="26" font-size="15">z</text><text x="140" y="12" font-size="11">z</text></g>';
     }
     var nombre = quien === 'zu' ? 'Zu' : 'Coffi';

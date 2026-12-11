@@ -3,6 +3,32 @@
    Paleta: bosque tropical (verdes) + madera clara
    ========================================================= */
 
+/* Lilita One (Google Fonts, licencia OFL) guardada en /fonts para que funcione sin internet.
+   Tiene un solo grosor: se declara para 400-700 y así el navegador no la engrosa de más. */
+@font-face {
+  font-family: "Lilita One";
+  src: url("../fonts/LilitaOne-Regular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Yantramanav (Google Fonts, licencia OFL) para el texto: normal y negrita. */
+@font-face {
+  font-family: "Yantramanav";
+  src: url("../fonts/Yantramanav-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Yantramanav";
+  src: url("../fonts/Yantramanav-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --selva: #2F4436;
   --hoja: #848D72;
@@ -16,8 +42,8 @@
   --texto: #1A231D;
   --suave: #4F5B48;
 
-  --fuente-titulo: "Segoe Print", "Ink Free", "Bradley Hand", "Chalkboard SE", "Comic Neue", cursive;
-  --fuente-texto: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --fuente-titulo: "Lilita One", "Segoe Print", "Ink Free", "Bradley Hand", "Chalkboard SE", "Comic Neue", cursive;
+  --fuente-texto: "Yantramanav", "Segoe UI", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
 
   --radio: 18px;
   --sombra: 0 10px 30px rgba(47, 68, 54, .18);
@@ -29,8 +55,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   margin: 0;
   font-family: var(--fuente-texto);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-size: 1.25rem; /* Yantramanav es más pequeña que Georgia al mismo tamaño */
+  line-height: 1.6;
   color: var(--texto);
   background: var(--niebla);
 }
