@@ -412,6 +412,7 @@ a { color: var(--hoja); }
 
 /* Curiosidades: tarjetas que se voltean */
 .curiosidades-layout { display: grid; grid-template-columns: 1fr 320px; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.curiosidades-layout--doble { grid-template-columns: 1fr 460px; }
 .curiosidades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
 .flip {
   perspective: 1200px;
@@ -482,6 +483,7 @@ a { color: var(--hoja); }
 @media (max-width: 900px) {
   .curiosidades-layout { grid-template-columns: 1fr; }
   .curiosidades-layout .polaroid { margin: 0 auto; max-width: 320px; }
+  .curiosidades-layout .doble { margin: 0 auto; }
 }
 
 @media (max-width: 820px) {
