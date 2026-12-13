@@ -57,13 +57,13 @@
   var preguntas = [
     { q: 'Llega una visita a casa. ¿Qué haces?', o: [
       ['Le reviso el bolso, los zapatos y las intenciones.', 'zu'],
-      ['Voy a ver si tiene piernas disponibles.', 'coffi']] },
+      ['La observo con calma desde mi rincón y luego decido si me cae bien.', 'coffi']] },
     { q: 'Tu plan ideal para un domingo:', o: [
       ['Tirarme al suelo justo donde pega el sol.', 'coffi'],
       ['Subir lo más alto posible y vigilar mi reino.', 'zu']] },
-    { q: 'Alguien se sienta en el sofá y te ofrece sus piernas.', o: [
-      ['No, gracias. Te quiero, pero de lejos.', 'zu'],
-      ['Ya estoy encima. ¿Cuál era la pregunta?', 'coffi']] },
+    { q: 'Suena una lata en la cocina.', o: [
+      ['Llego antes de que terminen de abrirla.', 'zu'],
+      ['Lo huelo, lo pienso y, si la textura no me convence, ni lo toco.', 'coffi']] },
     { q: 'Antes de dormir…', o: [
       ['Me aseguro de que todos en casa estén acostados (y callados).', 'coffi'],
       ['Me miro al espejo y me recuerdo que soy una máquina.', 'zu']] },
@@ -78,14 +78,14 @@
   var resultados = {
     zu: {
       t: '¡Eres más Zu!',
-      d: 'Valiente, independiente y con un carácter que no te cabe en el cuerpo. No necesitas las piernas de nadie para ser feliz y siempre vas un paso por delante. En pocas palabras: eres una máquina.',
+      d: 'Valiente, independiente y con un carácter que no te cabe en el cuerpo. Comes de todo sin dramas, te ganas tu lugar donde sea y siempre vas un paso por delante. En pocas palabras: eres una máquina.',
       c: '«Te doy la bienvenida al club. Ahora, enséñame qué llevas en el bolso.» — Zu',
       enlace: '<a class="boton boton--zu" href="zu.html">Conoce a Zu</a>'
     },
     coffi: {
       t: '¡Eres más Coffi!',
       d: 'Cariñoso, tranquilo y con alma de deportista cuando hace falta. Sabes disfrutar de un buen rayo de sol, eliges a tu gente con el corazón y pones orden en casa sin perder la calma.',
-      c: '«Un placer conocerte. ¿Me puedo subir a tus piernas?» — Coffi',
+      c: '«Un placer conocerte. Siéntate, ponte cómodo… mientras te analizo.» — Coffi',
       enlace: '<a class="boton boton--coffi" href="coffi.html">Conoce a Coffi</a>'
     },
     empate: {
