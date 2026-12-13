@@ -78,7 +78,7 @@
   var resultados = {
     zu: {
       t: '¡Eres más Zu!',
-      d: 'Valiente, independiente y con un carácter que no te cabe en el cuerpo. Comes de todo sin dramas, te ganas tu lugar donde sea y siempre vas un paso por delante. En pocas palabras: eres una máquina.',
+      d: 'Valiente, independiente y con un carácter que no te cabe en el cuerpo. Te comes todo lo que venga del mar sin dramas, te ganas tu lugar donde sea y siempre vas un paso por delante. En pocas palabras: eres una máquina.',
       c: '«Te doy la bienvenida al club. Ahora, enséñame qué llevas en el bolso.» — Zu',
       enlace: '<a class="boton boton--zu" href="zu.html">Conoce a Zu</a>'
     },
